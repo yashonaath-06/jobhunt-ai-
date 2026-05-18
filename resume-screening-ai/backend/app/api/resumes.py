@@ -98,7 +98,7 @@ def get_resume(resume_id: int, db: Session = Depends(get_db)) -> ResumeOut:
     return r
 
 
-@router.delete("/{resume_id}", status_code=204)
+@router.delete("/{resume_id}", status_code=204, response_model=None)
 def delete_resume(resume_id: int, db: Session = Depends(get_db)) -> None:
     r = db.get(Resume, resume_id)
     if not r:

@@ -50,7 +50,7 @@ def get_job(job_id: int, db: Session = Depends(get_db)) -> JobOut:
     return job
 
 
-@router.delete("/{job_id}", status_code=204)
+@router.delete("/{job_id}", status_code=204, response_model=None)
 def delete_job(job_id: int, db: Session = Depends(get_db)) -> None:
     job = db.get(JobDescription, job_id)
     if not job:
